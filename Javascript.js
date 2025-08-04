@@ -40,17 +40,17 @@ document.addEventListener("DOMContentLoaded", function () {
     e.preventDefault();
 
     const validations = [
-      [fullName, validateName, "Name must be at least 3 letters."],
-      [email, validateEmail, "Enter a valid email address."],
-      [phone, validatePhone, "Phone must be exactly 11 digits."],
-      [password, validatePassword, "Password must have 1 uppercase, 1 lowercase, 1 digit."],
-      [experience, validateExperience, "Select an experience level."],
-      [salary, validateSalary, "Expected salary must be a positive number."],
+      [fullName, validateName],
+      [email, validateEmail],
+      [phone, validatePhone],
+      [password, validatePassword],
+      [experience, validateExperience],
+      [salary, validateSalary],
     ];
 
     let allValid = true;
 
-    validations.forEach(([input, validator, message]) => {
+    validations.forEach(([input, validator]) => {
       const isValid = validator();
       showValidation(input, isValid);
       if (!isValid) {
@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (allValid) {
       alert("Application submitted successfully!");
       form.reset();
-      document.querySelectorAll("input, select").forEach(el => el.classList.remove("valid", "invalid"));
+    
     }
   });
 });
